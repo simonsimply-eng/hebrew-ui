@@ -39,7 +39,7 @@
       "hosts": ["chatgpt.com"],
       "dictionary": "chatgpt.com.json",
       "defaultEnabled": false,
-      "note": "ל-ChatGPT יש עברית רשמית (Settings → General → Language). המילון כאן הוא דוגמה קטנה.",
+      "note": "ל-ChatGPT יש עברית רשמית (בהגדרות, תחת App language). המילון כאן הוא דוגמה קטנה.",
       "content": [
         "[data-message-author-role]",
         ".markdown",
