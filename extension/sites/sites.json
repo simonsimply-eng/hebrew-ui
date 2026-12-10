@@ -1,0 +1,69 @@
+{
+  "_readme": "One entry per site. To add a site: (1) add an entry here, (2) add its dictionary file next to this one, (3) add its address to the two 'matches' lists in manifest.json.",
+  "keep": [
+    "^(Claude|Anthropic|ChatGPT|OpenAI|Gemini|Google|GPT|Sora|Codex|NotebookLM)$",
+    "^(Claude )?(Opus|Sonnet|Haiku|Fable|Mythos)( [\\d.]+)?( \\(.*\\))?$",
+    "^(GPT|Gemini|o\\d)[- ]?[\\w.\\- ]*\\d[\\w.\\- ]*$",
+    "^(Claude Code|Claude in Chrome|Cowork|MCP|API|SDK|CLI|JSON|PDF|CSV|HTML|CSS|SVG|Markdown|LaTeX|GitHub|GitLab|Google Drive|Gmail|Google Calendar|Google Docs|Slack|Notion|Linear|Jira|Figma|Canva|Zapier|Stripe|iOS|Android|macOS|Windows|Linux|Chrome|Edge|Safari|Firefox|VS Code|JetBrains)$",
+    "^(Pro|Max|Team|Enterprise|Plus|Ultra)$",
+    "^(Ctrl|Cmd|Alt|Shift|Enter|Esc|Tab|⌘|⌥|⇧)(\\s?\\+\\s?\\S+)*$"
+  ],
+  "sites": [
+    {
+      "id": "claude.ai",
+      "name": "Claude",
+      "hosts": ["claude.ai"],
+      "dictionary": "claude.ai.json",
+      "css": "claude.ai.css",
+      "defaultEnabled": true,
+      "content": [
+        "[data-testid=\"user-message\"]",
+        "[class*=\"font-claude-response\"]",
+        "[class*=\"font-claude-message\"]",
+        "[class*=\"font-user-message\"]",
+        "[data-is-streaming]",
+        ".standard-markdown",
+        ".progressive-markdown",
+        "a[href^=\"/chat/\"]",
+        "a[href^=\"/project/\"]",
+        "[data-testid=\"chat-title-button\"]",
+        "[data-testid=\"chat-menu-trigger\"]",
+        "[data-testid=\"file-thumbnail\"]",
+        "[data-testid=\"user-menu-button\"]"
+      ],
+      "skip": [".cm-editor", ".monaco-editor", "iframe"]
+    },
+    {
+      "id": "chatgpt.com",
+      "name": "ChatGPT",
+      "hosts": ["chatgpt.com"],
+      "dictionary": "chatgpt.com.json",
+      "defaultEnabled": false,
+      "note": "ל-ChatGPT יש עברית רשמית (Settings → General → Language). המילון כאן הוא דוגמה קטנה.",
+      "content": [
+        "[data-message-author-role]",
+        ".markdown",
+        "a[href^=\"/c/\"]",
+        "a[href^=\"/g/\"]"
+      ],
+      "skip": [".cm-editor", "iframe"]
+    },
+    {
+      "id": "gemini.google.com",
+      "name": "Gemini",
+      "hosts": ["gemini.google.com"],
+      "dictionary": "gemini.google.com.json",
+      "defaultEnabled": false,
+      "note": "ייתכן ש-Gemini כבר מוצג בעברית לפי שפת חשבון Google. המילון כאן הוא דוגמה קטנה.",
+      "content": [
+        "message-content",
+        "user-query",
+        ".query-text",
+        ".markdown",
+        ".conversation-title"
+      ],
+      "keep": ["^(Gems|Canvas)$"],
+      "skip": ["iframe"]
+    }
+  ]
+}

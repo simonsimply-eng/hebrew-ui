@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ממשק עברי – הגדרות</title>
+<link rel="stylesheet" href="../ui.css">
+<style>
+  main { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; display: grid; gap: 16px; }
+  header { display: flex; align-items: center; gap: 12px; }
+  header img { width: 40px; height: 40px; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 17px; margin-bottom: 10px; }
+  .site { padding: 10px 0; border-top: 1px solid var(--line); }
+  .site:first-of-type { border-top: 0; }
+  .note { color: var(--warn); }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+  legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+  label.opt { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+  label.opt input { margin-top: 5px; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: start; padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 12.5px; color: var(--muted); font-weight: 600; border-top: 0; }
+  td.en { direction: ltr; text-align: left; width: 46%; overflow-wrap: anywhere; }
+  td input { width: 100%; font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+  .scroll { max-height: 420px; overflow: auto; }
+  ol { margin: 0; padding-inline-start: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../icons/128.png" alt="">
+    <div>
+      <h1>ממשק עברי</h1>
+      <p class="muted">ממשק בעברית, מימין לשמאל, למוצרי AI שמגיעים באנגלית בלבד.</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>אתרים</h2>
+    <div id="sites"></div>
+  </section>
+
+  <section class="card">
+    <h2>תצוגה</h2>
+    <fieldset>
+      <legend>כיוון הדף</legend>
+      <label class="opt"><input type="radio" name="rtl" value="full">
+        <span><strong>היפוך מלא</strong><br><span class="muted small">כל הפריסה מימין לשמאל: סרגל הצד בימין, כפתורים מיושרים לימין.</span></span></label>
+      <label class="opt"><input type="radio" name="rtl" value="text">
+        <span><strong>טקסט בלבד</strong><br><span class="muted small">הפריסה נשארת כמו במקור, ורק הטקסט העברי מיושר לימין. מתאים אם משהו נשבר בהיפוך מלא.</span></span></label>
+      <label class="opt"><input type="radio" name="rtl" value="off">
+        <span><strong>ללא שינוי כיוון</strong><br><span class="muted small">רק תרגום.</span></span></label>
+    </fieldset>
+    <p class="small muted" style="margin:10px 0">קוד, פקודות, נתיבי קבצים ושמות מודלים נשארים תמיד באנגלית ומשמאל לימין.</p>
+    <div class="row" style="border-top:1px solid var(--line);padding-top:10px">
+      <span><strong>גופן נוח לעברית</strong><br><span class="muted small">אותיות עבריות יוצגו ב-Heebo, Assistant או Rubik אם הם מותקנים במחשב, ואחרת בגופן המערכת. האנגלית נשארת בגופן של האתר.</span></span>
+      <label class="switch"><input type="checkbox" id="font" aria-label="גופן נוח לעברית"><span></span></label>
+    </div>
+  </section>
+
+  <section class="card" id="missing">
+    <h2>תרגומים חסרים</h2>
+    <p class="muted" style="margin-bottom:10px">טקסט שאין לו תרגום נשאר באנגלית ונרשם כאן. אפשר לכתוב תרגום ליד כל שורה, והוא יופיע באתר מיד. כדי לשפר את המילון לכולם, מעתיקים את הרשימה ושולחים אותה.</p>
+    <div class="toolbar">
+      <label for="siteSelect" class="small muted">אתר:</label>
+      <select id="siteSelect"></select>
+      <button id="copyJson" class="primary">העתקה כמילון (JSON)</button>
+      <button id="copyText">העתקה כרשימה</button>
+      <button id="clearMissing">ניקוי הרשימה</button>
+      <span class="small muted" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>באנגלית</th><th>התרגום שלי</th><th>הופעות</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="muted small" id="empty" hidden>אין כרגע מחרוזות חסרות לאתר הזה.</p>
+    <div class="row" style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px">
+      <span><strong>איסוף תרגומים חסרים</strong><br><span class="muted small">הרשימה נשמרת רק במחשב הזה. כדאי לעבור עליה לפני שיתוף, כי לעיתים נכנס אליה טקסט אישי.</span></span>
+      <label class="switch"><input type="checkbox" id="logMissing" aria-label="איסוף תרגומים חסרים"><span></span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>פרטיות</h2>
+    <ol>
+      <li>התוסף לא שולח שום מידע לשום שרת. אין אנליטיקה ואין מעקב.</li>
+      <li>התרגום נעשה ממילון שנמצא בתוך התוסף, בלי שירות תרגום חיצוני.</li>
+      <li>ההודעות שלך והתשובות של ה-AI לא מתורגמות ולא נשמרות.</li>
+      <li>ההגדרות והרשימות נשמרות בדפדפן הזה בלבד.</li>
+    </ol>
+  </section>
+</main>
+<script src="../core/store.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

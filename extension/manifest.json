@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ממשק עברי – Hebrew UI",
+  "short_name": "Hebrew UI",
+  "description": "ממשק עברי מלא (תרגום + RTL) למוצרי AI שמגיעים באנגלית בלבד. הכול נשאר בדפדפן שלך.",
+  "version": "0.1.0",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "ממשק עברי",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png" }
+  },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": ["core/matcher.js", "core/engine.js", "core/store.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

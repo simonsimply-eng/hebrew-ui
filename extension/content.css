@@ -1,0 +1,58 @@
+/* Hebrew UI – generic rules for every site. Active only while <html> has .hui-on,
+   so switching a site off removes every effect. Site-specific fixes live in sites/<site>.css */
+
+/* ---- Hebrew-readable font: only Hebrew letters come from this face (unicode-range),
+        Latin text keeps the site's own font. Local fonts only – nothing is downloaded. ---- */
+@font-face {
+  font-family: "HUI Hebrew";
+  src: local("Heebo"), local("Assistant"), local("Rubik"), local("Noto Sans Hebrew"),
+       local("Segoe UI"), local("SF Hebrew"), local("Arial Hebrew"), local("Arial");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F, U+20AA;
+}
+@font-face {
+  font-family: "HUI Hebrew";
+  font-weight: 600 900;
+  src: local("Heebo Bold"), local("Assistant Bold"), local("Rubik Bold"), local("Noto Sans Hebrew Bold"),
+       local("Segoe UI Semibold"), local("Segoe UI Bold"), local("Arial Hebrew Bold"), local("Arial Bold");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F, U+20AA;
+}
+html.hui-font body,
+html.hui-font :is(button, input, select, textarea, [contenteditable]) {
+  font-family: "HUI Hebrew", var(--hui-base-font, system-ui), "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+}
+
+/* ---- Things that must stay English, left-to-right, inside the Hebrew UI ---- */
+html.hui-on :is(pre, code, kbd, samp, var, tt, .katex, .hljs, [data-hui-ltr]),
+html.hui-on :is(pre, .katex) * {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html.hui-on pre { text-align: left; }
+html.hui-on :is(input[type="email"], input[type="url"], input[type="tel"],
+                input[type="number"], input[type="password"]) {
+  direction: ltr;
+}
+html.hui-rtl-full :is(input[type="email"], input[type="url"], input[type="tel"],
+                      input[type="number"], input[type="password"]) {
+  text-align: right;
+}
+
+/* ---- What you type: direction follows the first letter of each paragraph ---- */
+html.hui-on :is(textarea, input[type="text"], input[type="search"], input:not([type])),
+html.hui-on [contenteditable]:not([contenteditable="false"]) :is(p, div, li, h1, h2, h3) {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/* ---- "Text only" mode: layout stays as the site built it, each line of text
+        picks its own direction (Hebrew right, English left). ---- */
+html.hui-rtl-text body *:not(pre):not(code):not(pre *):not(code *) {
+  unicode-bidi: plaintext;
+}
+
+/* ---- Full mirror: arrows and chevrons that point "forward" should flip ---- */
+html.hui-rtl-full [data-hui-flip] { transform: scaleX(-1); }
+
+/* Full mirror: one-line user text (chat titles) keeps its own reading direction
+   but stays lined up with the Hebrew items around it. */
+html.hui-rtl-full [data-hui-dir="leaf"] { text-align: right; }

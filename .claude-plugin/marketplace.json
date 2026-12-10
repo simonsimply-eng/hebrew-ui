@@ -1,0 +1,16 @@
+{
+  "name": "hebrew-ui",
+  "owner": {
+    "name": "Hebrew UI"
+  },
+  "plugins": [
+    {
+      "name": "hebrew-mode",
+      "source": "./claude-code/hebrew-mode",
+      "description": "Claude Code עונה ועובד בעברית כברירת מחדל, עם כללי עיצוב שמתאימים לטרמינל (RTL)."
+    }
+  ],
+  "metadata": {
+    "description": "Hebrew working mode for Claude Code"
+  }
+}

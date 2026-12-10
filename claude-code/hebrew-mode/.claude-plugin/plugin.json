@@ -1,0 +1,9 @@
+{
+  "name": "hebrew-mode",
+  "version": "0.1.0",
+  "description": "Claude Code answers and works in Hebrew by default, with RTL-aware formatting rules for the terminal. Does not (and cannot) translate the CLI's own interface.",
+  "license": "MIT",
+  "author": {
+    "name": "Hebrew UI contributors"
+  }
+}

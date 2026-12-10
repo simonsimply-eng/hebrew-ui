@@ -1,0 +1,15 @@
+/* claude.ai – site-specific fixes on top of content.css.
+   Keep this file small: only things the generic rules cannot know. */
+
+/* Message text in Claude's reading font: Hebrew letters from the Hebrew stack. */
+html.hui-font :is([class*="font-claude"], [class*="font-user-message"], [data-testid="user-message"]) {
+  font-family: "HUI Hebrew", var(--hui-base-font, system-ui), "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+}
+
+/* Hebrew reads better with a little more line height than Latin. */
+html.hui-on :is([class*="font-claude"], [data-testid="user-message"]) :is(p, li) {
+  line-height: 1.7;
+}
+
+/* Code block header (language name + copy button) stays left-to-right. */
+html.hui-on pre, html.hui-on .code-block__code { direction: ltr; text-align: left; }

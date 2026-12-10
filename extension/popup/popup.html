@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ממשק עברי</title>
+<link rel="stylesheet" href="../ui.css">
+<style>
+  body { width: 320px; padding: 14px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  header img { width: 28px; height: 28px; }
+  h1 { font-size: 16px; }
+  .here { margin-bottom: 10px; }
+  .here .name { font-weight: 600; font-size: 15px; }
+  .state { font-size: 12.5px; }
+  .state.on { color: var(--ok); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 8px 0; border-top: 1px solid var(--line); }
+  li:first-child { border-top: 0; }
+  .missing { margin-top: 10px; }
+  .actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  footer { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="../icons/48.png" alt="">
+    <h1>ממשק עברי</h1>
+  </header>
+
+  <section class="card here" id="here" hidden>
+    <div class="row">
+      <div>
+        <div class="name" id="hereName"></div>
+        <div class="state" id="hereState"></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="hereToggle" aria-label="עברית באתר הזה"><span></span></label>
+    </div>
+  </section>
+  <p class="card here muted" id="notHere" hidden>האתר בכרטיסייה הזאת לא נתמך עדיין. אפשר להוסיף אתר עם קובץ מילון אחד, ההסבר בקובץ README.</p>
+
+  <section class="card">
+    <h2 class="small muted" style="font-weight:600">כל האתרים</h2>
+    <ul id="sites"></ul>
+  </section>
+
+  <section class="card missing" id="missing" hidden>
+    <div><strong id="missingCount"></strong> <span class="muted small">נשמרו רק במחשב הזה</span></div>
+    <div class="actions">
+      <button id="copyMissing" class="primary">העתקת הרשימה</button>
+      <button id="openMissing">תרגום בעצמי</button>
+    </div>
+    <div class="small muted" id="copied" role="status" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <a href="#" id="openOptions">הגדרות</a>
+    <span class="small muted">שום מידע לא יוצא מהדפדפן</span>
+  </footer>
+
+  <script src="../core/store.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
