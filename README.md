@@ -76,7 +76,7 @@
 **התקנה** (אחרי שהתיקייה נמצאת ב-GitHub):
 
 ```
-/plugin marketplace add <owner>/hebrew-ui
+/plugin marketplace add simonsimply-eng/hebrew-ui
 /plugin install hebrew-mode@hebrew-ui
 ```
 
@@ -195,7 +195,7 @@ Checked against the official Claude Code docs:
 - **Also available without a plugin:** `{ "language": "hebrew" }` in `~/.claude/settings.json`, an official setting for the response and dictation language.
 - **Known limit:** some terminals display Hebrew reversed. That is the terminal's text layout and has no documented fix.
 
-Install: `/plugin marketplace add <owner>/hebrew-ui`, then `/plugin install hebrew-mode@hebrew-ui`. To try it without installing: `claude --plugin-dir ./claude-code/hebrew-mode`.
+Install: `/plugin marketplace add simonsimply-eng/hebrew-ui`, then `/plugin install hebrew-mode@hebrew-ui`. To try it without installing: `claude --plugin-dir ./claude-code/hebrew-mode`.
 
 ## Tests
 

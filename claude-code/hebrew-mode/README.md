@@ -6,7 +6,7 @@ It does not translate Claude Code's own interface (menus, permission prompts, `/
 
 Install:
 
-    /plugin marketplace add <owner>/hebrew-ui
+    /plugin marketplace add simonsimply-eng/hebrew-ui
     /plugin install hebrew-mode@hebrew-ui
 
 Or try it for one session: `claude --plugin-dir ./claude-code/hebrew-mode`
